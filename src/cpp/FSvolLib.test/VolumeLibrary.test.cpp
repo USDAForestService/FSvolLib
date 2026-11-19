@@ -10,7 +10,7 @@ TEST(VolumeLibraryTest, CalculateVolumeTest)
         // Arrange
         VolumeLibrary& volLib = VolumeLibrary::getInstance();
         VolumeCalculationOptions volOpt;
-        volOpt.region = 5;
+        volOpt.region = 2;
         volOpt.forest = 1;
         volOpt.fiaCode = 122;
         volOpt.primaryProduct = 1;

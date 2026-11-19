@@ -19,9 +19,9 @@ public class VolumeLibrary_Test
     {
         var options = new VolumeCalculationOptions
         {
-            FiaCode = 100,
-            Region = 9,
-            Forest = 1,
+            FiaCode = 111,
+            Region = 8,
+            Forest = 2,
             District = 0,
             PrimaryProduct = 1,
             SecondaryProduct = 2,
@@ -31,8 +31,8 @@ public class VolumeLibrary_Test
 
         var tree = new TreeMeasurment
         {
-            Dbh = 19.7,
-            TotalHeight = 76.0
+            Dbh = 12.0,
+            TotalHeight = 70.0
         };
 
         var result = VolumeLibrary.CalculateVolume(options, tree);

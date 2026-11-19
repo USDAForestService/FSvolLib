@@ -24,19 +24,19 @@ public static class TreeFunctions
         };
     }
 
-    internal static VolumeCalculationOptions CreateOptions2(int region, int forest, int district, int fiaCode, int product, string volumeEquationOverride)
-    {
-        return new VolumeCalculationOptions
-        {
-            Region = region,
-            Forest = forest,
-            District = district,
-            FiaCode = fiaCode,
-            PrimaryProduct = product,
-            SecondaryProduct = 2,
-            VolumeEquationNumberOverride = volumeEquationOverride
-        };
-    }
+    //internal static VolumeCalculationOptions CreateOptions2(int region, int forest, int district, int fiaCode, int product, string volumeEquationOverride)
+    //{
+    //    return new VolumeCalculationOptions
+    //    {
+    //        Region = region,
+    //        Forest = forest,
+    //        District = district,
+    //        FiaCode = fiaCode,
+    //        PrimaryProduct = product,
+    //        SecondaryProduct = 2,
+    //        VolumeEquationNumberOverride = volumeEquationOverride
+    //    };
+    //}
 
     internal static TreeMeasurment CreateTreeMeasurement(
         double dbh, double totalHeight, 
@@ -117,7 +117,7 @@ public static class TreeFunctions
 
 
     [ExcelFunction(Description = "Calculate Tree Stem Total Cubic Volume from ground to tip")]
-    public static double Tree_TotalCubicVolume2(
+    public static double Tree_TotalCubicVolume(
         int region, 
         int forest, 
         int fiaSpeciesCode, 
@@ -138,7 +138,11 @@ public static class TreeFunctions
         double cull = 0.0
         )
     {
-        //var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
+
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
         var measurementWithOverrides = CreateTreeMeasurement(
             dbh, 
             totalHeight, 
@@ -154,52 +158,62 @@ public static class TreeFunctions
             numberOfStems,
             cull
         );
-        var options = CreateOptions2(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurementWithOverrides, result => result.TotalCubicFoot, 0.0);
     }
 
-    [ExcelFunction(Description = "Calculate Tree Stem Total Cubic Volume from ground to tip")]
-    public static double Tree_TotalCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
-        int district = 1, int product = 1, string volumeEquationOverride = "")
-    {
-        var measurement = new TreeMeasurment
-        {
-            TotalHeight = totalHeight,
-            Dbh = dbh
-        };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
+    //[ExcelFunction(Description = "Calculate Tree Stem Total Cubic Volume from ground to tip")]
+    //public static double Tree_TotalCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
+    //    int district = 1, int product = 1, string volumeEquationOverride = "")
+    //{
 
-        return ExecuteAndExtract<double>(options, measurement, result => result.TotalCubicFoot, 0.0);
-    }
+    //    if (ExcelDnaUtil.IsInFunctionWizard())
+    //    {
+    //        return 0.0;
+    //    }
+
+    //    var measurement = new TreeMeasurment
+    //    {
+    //        TotalHeight = totalHeight,
+    //        Dbh = dbh
+    //    };
+    //    var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
+
+    //    return ExecuteAndExtract<double>(options, measurement, result => result.TotalCubicFoot, 0.0);
+    //}
+
+    //[ExcelFunction(Description = "Calculate Tree Merch Cubic Volume")]
+    //public static double Tree_MerchCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter = 0.0, int district = 1, int product = 1)
+    //{
+    //    if (ExcelDnaUtil.IsInFunctionWizard())
+    //    {
+    //        return 0.0;
+    //    }
+    //    var measurement = new TreeMeasurment
+    //    {
+    //        TotalHeight = totalHeight,
+    //        Dbh = dbh,
+    //        //MinTopDibSawOverride = (product == 1) ? topDiameter : -1.0,
+    //        //MinTopDibNonSawOverride = (product != 1) ? topDiameter : -1.0
+    //    };
+    //    var options = CreateOptions(region, forest, district, fiaSpeciesCode, product);
+    //    if(topDiameter > 0.0)
+    //    {
+    //        if (product == 1)
+    //        {
+    //            measurement.MinTopDibSawOverride = topDiameter;
+    //        }
+    //        else
+    //        {
+    //            measurement.MinTopDibNonSawOverride = topDiameter;
+    //        }
+    //    }
+    //    return ExecuteAndExtract<double>(options, measurement, result => result.GrossCubicFootPrimary, 0.0);
+    //}
 
     [ExcelFunction(Description = "Calculate Tree Merch Cubic Volume")]
-    public static double Tree_MerchCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter = 0.0, int district = 1, int product = 1)
-    {
-        var measurement = new TreeMeasurment
-        {
-            TotalHeight = totalHeight,
-            Dbh = dbh,
-            //MinTopDibSawOverride = (product == 1) ? topDiameter : -1.0,
-            //MinTopDibNonSawOverride = (product != 1) ? topDiameter : -1.0
-        };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product);
-        if(topDiameter > 0.0)
-        {
-            if (product == 1)
-            {
-                measurement.MinTopDibSawOverride = topDiameter;
-            }
-            else
-            {
-                measurement.MinTopDibNonSawOverride = topDiameter;
-            }
-        }
-        return ExecuteAndExtract<double>(options, measurement, result => result.GrossCubicFootPrimary, 0.0);
-    }
-
-    [ExcelFunction(Description = "Calculate Tree Merch Cubic Volume")]
-    public static double Tree_MerchCubicVolume2(
+    public static double Tree_MerchCubicVolume(
         int region,
         int forest,
         int fiaSpeciesCode,
@@ -207,8 +221,8 @@ public static class TreeFunctions
         double totalHeight,
         int district = 0,
         int product = 1,
-        double merchHeight = 0.0,
         double merchTopDiameter = 0.0,
+        double merchHeight = 0.0,
         int formClass = 0,
         double referenceHeight = 0.0,
         double referenceTopDiameter = 0.0,
@@ -219,6 +233,10 @@ public static class TreeFunctions
         int numberOfStems = 1,
         double cull = 0.0)
     {
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
         var measurement = CreateTreeMeasurement(
             dbh,
             totalHeight,
@@ -241,93 +259,195 @@ public static class TreeFunctions
 
 
     [ExcelFunction(Description = "Calculate Tree Boardfoot Volume")]
-    public static double Tree_GrossBoardFootVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter, int district = 1, int product = 1)
+    public static double Tree_GrossBoardFootVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
+        double merchTopDiameter = 0.0,
+        double merchHeight = 0.0,
+        int formClass = 0,
+        int district = 0,
+        int product = 1,
+        double referenceHeight = 0.0,
+        double referenceTopDiameter = 0.0,
+        double heightToTopBroken = 0.0,
+        double topBrokenDiameter = 0.0,
+        string volumeEquationOverride = "")
     {
-        var measurement = new TreeMeasurment
-        {
-            TotalHeight = totalHeight,
-            Dbh = dbh,
-            MinTopDibSawOverride = (product == 1) ? topDiameter : -1.0,
-            MinTopDibNonSawOverride = (product != 1) ? topDiameter : -1.0
-        };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product);
+
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
+        double drc = 0.0;
+        int numberOfStems = 1;  
+        double cull = 0.0;
+        var measurement = CreateTreeMeasurement(
+            dbh,
+            totalHeight,
+            product,
+            merchHeight,
+            merchTopDiameter,
+            referenceHeight,
+            referenceTopDiameter,
+            heightToTopBroken,
+            topBrokenDiameter,
+            formClass,
+            drc,
+            numberOfStems,
+            cull
+        );
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurement, result => result.GrossBoardFootPrimary, 0.0);
     }
 
     [ExcelFunction(Description = "Calculate Tree International Boardfoot Volume")]
-    public static double Tree_GrossInternationalBoardFootVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter, int district = 1, int product = 1)
+    public static double Tree_GrossInternationalBoardFootVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
+        double merchTopDiameter = 0.0,
+        double merchHeight = 0.0,
+        int formClass = 0,
+        int district = 0,
+        int product = 1,
+        double referenceHeight = 0.0,
+        double referenceTopDiameter = 0.0,
+        double heightToTopBroken = 0.0,
+        double topBrokenDiameter = 0.0,
+        string volumeEquationOverride = "")
     {
-        var measurement = new TreeMeasurment
-        {
-            TotalHeight = totalHeight,
-            Dbh = dbh,
-            MinTopDibSawOverride = (product == 1) ? topDiameter : -1.0,
-            MinTopDibNonSawOverride = (product != 1) ? topDiameter : -1.0
-        };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product);
+
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
+        double drc = 0.0;
+        int numberOfStems = 1;
+        double cull = 0.0;
+        var measurement = CreateTreeMeasurement(
+            dbh,
+            totalHeight,
+            product,
+            merchHeight,
+            merchTopDiameter,
+            referenceHeight,
+            referenceTopDiameter,
+            heightToTopBroken,
+            topBrokenDiameter,
+            formClass,
+            drc,
+            numberOfStems,
+            cull
+        );
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurement, result => result.GrossInternationalBoardFoot, 0.0);
     }
 
     [ExcelFunction(Description = "Calculate Saw Tree Topwood Cubic Volume")]
-    public static double Tree_TopwoodCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameterSaw, double topDiameterNonsaw, int district)
+    public static double Tree_TopwoodCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
+        double topDiameterSaw = 0.0, double topDiameterNonsaw = 0.0, double merchHeightSaw = 0.0, double merchHeightNonsaw = 0.0,
+        string volumeEquationOverride = "")
     {
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
         var measurement = new TreeMeasurment
         {
             TotalHeight = totalHeight,
             Dbh = dbh,
             MinTopDibSawOverride = topDiameterSaw,
-            MinTopDibNonSawOverride = topDiameterNonsaw
+            MinTopDibNonSawOverride = topDiameterNonsaw,
+            MerchHeightSaw = merchHeightSaw,
+            MerchHeightNonsaw = merchHeightNonsaw
         };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product: 1); // Fixed primary product to 1
+        int district = 1; // Default district to 1 if not provided
+        int product = 1; // Default product to 1 (saw) if not provided
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurement, result => result.GrossCubicFootSecondary, 0.0);
     }
 
     [ExcelFunction(Description = "Calculate Tree Stump Cubic Volume")]
-    public static double Tree_StumpCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double stumpHeight, int district, int product)
+    public static double Tree_StumpCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
+         int product = 1, string volumeEquationOverride = "", double stumpHeight = 0.0, int district = 1)
     {
-        var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh, StumpHeightOverride = stumpHeight };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product);
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
+        var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
+        if(stumpHeight > 0.0)         {
+            measurement.StumpHeightOverride = stumpHeight;
+        }
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurement, result => result.StumpCubicFoot, 0.0);
     }
 
     [ExcelFunction(Description = "Calculate Tree Tip Cubic Volume")]
-    public static double Tree_TipCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter, int district)
+    public static double Tree_TipCubicVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
+        double topDiameter = 0.0, int district = 1, string volumeEquationOverride = "")
     {
-        var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh, MinTopDibNonSawOverride = topDiameter };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product: 1); // Fixed primary product to 1
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
+        var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
+        if(topDiameter > 0.0)
+        {
+            measurement.MinTopDibNonSawOverride = topDiameter; 
+        }
+        int product = 1; // Default product to 1 (saw) if not provided
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurement, result => result.TipCubicFoot, 0.0);
     }
 
     [ExcelFunction(Description = "Calculate Tree Merch Cord Volume")]
-    public static double Tree_CordVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter, int district)
+    public static double Tree_CordVolume(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
+        double topDiameter = 0.0, int district = 1, string volumeEquationOverride = "")
     {
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0.0;
+        //}
         var measurement = new TreeMeasurment
         {
             TotalHeight = totalHeight,
-            Dbh = dbh,
-            MinTopDibNonSawOverride = topDiameter
+            Dbh = dbh
         };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product: 2); // Fixed primary product to 2
+        if(topDiameter > 0.0) { 
+            measurement.MinTopDibNonSawOverride = topDiameter;
+        }
+        int product = 7; // Fixed primary product to 7 (firewood) for cord volume
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<double>(options, measurement, t => t.CordMerchantable, 0.0);
     }
 
     [ExcelFunction(Description = "Calculate Tree Number of logs")]
-    public static int Tree_NumberOfLogs(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter, int district, int product)
+    public static int Tree_NumberOfLogs(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
+        int product = 1, double topDiameter = 0.0, int district = 1, string volumeEquationOverride = "")
     {
+        //if (ExcelDnaUtil.IsInFunctionWizard())
+        //{
+        //    return 0;
+        //}
         var measurement = new TreeMeasurment
         {
             TotalHeight = totalHeight,
-            Dbh = dbh,
-            MinTopDibSawOverride = (product == 1) ? topDiameter : -1.0,
-            MinTopDibNonSawOverride = (product != 1) ? topDiameter : -1.0
+            Dbh = dbh
         };
-        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product);
+        if(topDiameter > 0.0)
+        {
+            if (product == 1)
+            {
+                measurement.MinTopDibSawOverride = topDiameter;
+            }
+            else
+            {
+                measurement.MinTopDibNonSawOverride = topDiameter;
+            }
+        }
+        var options = CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
 
         return ExecuteAndExtract<int>(options, measurement, t => t.NumberOfLogs, 0);
     }

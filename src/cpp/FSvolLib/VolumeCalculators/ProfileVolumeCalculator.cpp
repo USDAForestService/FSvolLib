@@ -359,15 +359,16 @@ TreeOutput ProfileVolumeCalculator::CalculateVolume(VolumeCalculationOptions vco
 
     //calculate cord volume for product 07 (firewood) using a factor, each region has its own factor
     double cordVolume = 0.0;
-    if (vco.primaryProduct == 7)
+    if (vco.region == 3 || vco.region == 8 || vco.region == 9)
     {
-        if (vco.region == 3 || vco.region == 8 || vco.region == 9)
-            cordVolume = std::round((merchCubic / 79.0) * 10.0) / 10.0;
-        else
-            cordVolume = std::round((merchCubic / 90.0) * 10.0) / 10.0;
-
-        result.cordMerchantable = cordVolume;
+        cordVolume = std::round((merchCubic / 79.0) * 10.0) / 10.0;
     }
+    else
+    {
+        cordVolume = std::round((merchCubic / 90.0) * 10.0) / 10.0;
+    }
+
+    result.cordMerchantable = cordVolume;
         
     result.totalCubicFoot = totalCubicVolume;
     result.stumpCubicFoot = stumpVolume;

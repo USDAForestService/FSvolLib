@@ -69,7 +69,7 @@ VolumeEquation VolumeEquationResolver::GetR8VolumeEquation(VolumeCalculationOpti
     int FORNUM = vco.forest, DISTNUM = vco.district;
 
     // --- Set GEOAREA (single char) per forest/district mapping ---
-    char GEOAREA = '1'; // default; will be overridden below
+    char GEOAREA = '9'; // default; will be overridden below
     if (FORNUM == 1) {
         // Alabama
         GEOAREA = '4';

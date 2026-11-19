@@ -122,6 +122,9 @@ void ClarkTaperModel::shortTreeReset(double upperHt) {
         topHt = 17.4;
         shrtHt = upperHt;
     }
+    else {
+        shortHeight = false;
+    }
 }
 
 //set the coef for the species
