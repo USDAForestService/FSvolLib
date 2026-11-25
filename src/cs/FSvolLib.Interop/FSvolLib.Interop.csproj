@@ -15,14 +15,29 @@
 		<NativeInteropDir Condition="'$(NativeInteropDir)' == ''">..\..\cpp\FSvolLib\out\build\win-dev\FSvolLib\FSvolLib.interop\Debug</NativeInteropDir>
 	</PropertyGroup>
 
+	
 	<PropertyGroup>
 		<WindowsInteropFileName>FSvolLibInterop.dll</WindowsInteropFileName>
 		<AndroidInteropFileName>libFSvolLibInterop.so</AndroidInteropFileName>
 	</PropertyGroup>
 
+	<ItemGroup Label="Global Usings">
+		<Using Include="System"/>
+		<Using Include="System.Text"/>
+		
+		<Using Include="AutoInterfaceAttributes"/>
+	</ItemGroup>
+
 	<ItemGroup>
 		<Content Include="$(NativeInteropDir)\$(WindowsInteropFileName)" Link="$(WindowsInteropFileName)" CopyToOutputDirectory="PreserveNewest" />
 		<Content Include="$(NativeInteropDir)\$(AndroidInteropFileName)" Link="runtimes\android-arm64\native\$(AndroidInteropFileName)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(NativeInteropDir)\$(AndroidInteropFileName)')" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="AutoInterface" Version="2.4.2">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
 	</ItemGroup>
 
 </Project>
