@@ -1,7 +1,4 @@
-﻿using FSvolLib.Interop.Native.CModels;
-using System.Runtime.InteropServices;
-
-namespace FSvolLib.Interop.Native;
+﻿namespace FSvolLib.Interop.Native;
 
 public class NativeMethods : INativeMethods
 {
