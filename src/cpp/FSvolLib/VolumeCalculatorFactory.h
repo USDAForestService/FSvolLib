@@ -42,10 +42,10 @@ public:
 		auto volumeEquation = volumeEquationResolver_.GetVolumeEquation(vco);
 		auto volumeEquationStr = volumeEquation.GetVolumeEquationNumber();
 
-		if (volumeCalculatorCahe_.count(volumeEquationStr))
-		{
-			return *(volumeCalculatorCahe_[volumeEquationStr]);
-		}
+		//if (volumeCalculatorCahe_.count(volumeEquationStr))
+		//{
+		//	return *(volumeCalculatorCahe_[volumeEquationStr]);
+		//}
 
 		if (volumeEquation.isProfileModel)
 		{

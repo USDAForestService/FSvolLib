@@ -1060,7 +1060,8 @@ void FlewellingTaperModel::InitializeOnTree(TreeMeasurment tree, MerchRules merc
     dbhIb_ = getDbhIb(JSP_, geoSubregion_, dbh_, totalHeight_);
 
     //double dbtBH = dbh_ - dbhIb_;
-    if(doubleBarkThicknessBH_ == 0.0) doubleBarkThicknessBH_ = dbh_ - dbhIb_;
+    //if(doubleBarkThicknessBH_ == 0.0) 
+        doubleBarkThicknessBH_ = dbh_ - dbhIb_;
 
     //Get shape parameters: r1, r2, r3, r4, r5, a3, rhi1, rhi2, rhc, rhlongi
     shapeParameter_ = getShapeParameter(JSP_, geoSubregion_, dbh_, totalHeight_);

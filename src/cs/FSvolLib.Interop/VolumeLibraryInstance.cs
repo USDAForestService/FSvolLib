@@ -5,8 +5,8 @@ using System.Runtime.InteropServices;
 
 namespace FSvolLib.Interop;
 
-[AutoInterface]
-internal class VolumeLibraryInstance : IVolumeLibraryInstance
+//[AutoInterface]
+public class VolumeLibraryInstance //: IVolumeLibraryInstance
 {
     INativeMethods NativeMethods { get; } = NativeMethodProvider.GetNativeMethods();
 

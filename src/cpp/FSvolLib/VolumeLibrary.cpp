@@ -108,7 +108,9 @@ TreeOutput VolumeLibrary::CalculateVolume(const VolumeCalculationOptions options
 		}
 
 		double merchWeight = greenWeightPrimary + greenWeightSecondary;
-		double nsvbMerchWeight = nsvbOutput.greenWeightPrimary + nsvbOutput.greenWeightSecondary;
+		double nsvbMerchWeight = nsvbOutput.greenWeightPrimary; // +nsvbOutput.greenWeightSecondary;
+		// add secondary weight if the volume equation returns secondary volume
+		if (greenWeightSecondary > 0.0) nsvbMerchWeight += nsvbOutput.greenWeightSecondary;
 		double ratioPrimary = 1.0;
 		if (merchWeight > 0.0) ratioPrimary = greenWeightPrimary / merchWeight;
 		
@@ -119,20 +121,20 @@ TreeOutput VolumeLibrary::CalculateVolume(const VolumeCalculationOptions options
 			volFactor = merchWeight / nsvbMerchWeight;
 			ratioWood = (nsvbOutput.greenBio.stemPrimaryWood + nsvbOutput.greenBio.stemSecondaryWood) / nsvbMerchWeight;
 		}
-		else {
-			double totalStemWeight = treeOutput.totalCubicFoot * weightFactor;
-			//When the volume equation does not return any volume, use the NSVB biomass output as the tree biomass output
-			if (totalStemWeight == 0.0) {
-				treeOutput.greenBio = nsvbOutput.greenBio;
-				treeOutput.dryBio = nsvbOutput.dryBio;
-				return treeOutput;
-			}
+		//else {
+		//	double totalStemWeight = treeOutput.totalCubicFoot * weightFactor;
+		//	//When the volume equation does not return any volume, use the NSVB biomass output as the tree biomass output
+		//	if (totalStemWeight == 0.0) {
+		//		treeOutput.greenBio = nsvbOutput.greenBio;
+		//		treeOutput.dryBio = nsvbOutput.dryBio;
+		//		return treeOutput;
+		//	}
 
-			if (nsvbOutput.greenBio.stemBarkTotal + nsvbOutput.greenBio.stemWoodTotal > 0.0) {
-				volFactor = totalStemWeight / (nsvbOutput.greenBio.stemBarkTotal + nsvbOutput.greenBio.stemWoodTotal);
-				ratioWood = nsvbOutput.greenBio.stemWoodTotal / (nsvbOutput.greenBio.stemBarkTotal + nsvbOutput.greenBio.stemWoodTotal);
-			}
-		}
+		//	if (nsvbOutput.greenBio.stemBarkTotal + nsvbOutput.greenBio.stemWoodTotal > 0.0) {
+		//		volFactor = totalStemWeight / (nsvbOutput.greenBio.stemBarkTotal + nsvbOutput.greenBio.stemWoodTotal);
+		//		ratioWood = nsvbOutput.greenBio.stemWoodTotal / (nsvbOutput.greenBio.stemBarkTotal + nsvbOutput.greenBio.stemWoodTotal);
+		//	}
+		//}
 
 		if (volFactor <= 0.0) {
 			volFactor = 1.0;
@@ -141,8 +143,9 @@ TreeOutput VolumeLibrary::CalculateVolume(const VolumeCalculationOptions options
 		treeOutput.greenBio = scale(nsvbOutput.greenBio, volFactor);
 		treeOutput.dryBio = scale(nsvbOutput.dryBio, volFactor);
 
-		double merchStemDryWeight = treeOutput.dryBio.stemPrimaryBark + treeOutput.dryBio.stemPrimaryWood +
-			treeOutput.dryBio.stemSecondaryBark + treeOutput.dryBio.stemSecondaryWood;
+		double merchStemDryWeight = treeOutput.dryBio.stemPrimaryBark + treeOutput.dryBio.stemPrimaryWood;
+		if (greenWeightSecondary > 0.0)
+			merchStemDryWeight += treeOutput.dryBio.stemSecondaryBark + treeOutput.dryBio.stemSecondaryWood;
 		//reset biomass conponent value
 		if (treeOutput.grossCubicFootPrimary > 0.0) {
 			treeOutput.greenBio.stemPrimaryWood = treeOutput.greenWeightPrimary * ratioWood;
@@ -164,20 +167,29 @@ TreeOutput VolumeLibrary::CalculateVolume(const VolumeCalculationOptions options
 			treeOutput.dryBio.stemSecondaryBark = (1.0 - ratioPrimary) * merchStemDryWeight * (1.0 - ratioWood);
 		}
 		else {
+			// set treeOutput to zero for secondary biomass components and add to tip biomass components. 
+			// This is to avoid double counting of secondary biomass components when the volume equation does not return any secondary volume.
+			if(treeOutput.greenBio.stemSecondaryWood > 0.0 || treeOutput.greenBio.stemSecondaryBark > 0.0){
+				treeOutput.greenBio.stemTipWood += treeOutput.greenBio.stemSecondaryWood;
+				treeOutput.greenBio.stemTipBark += treeOutput.greenBio.stemSecondaryBark;
+				treeOutput.dryBio.stemTipWood += treeOutput.dryBio.stemSecondaryWood;
+				treeOutput.dryBio.stemTipBark += treeOutput.dryBio.stemSecondaryBark;
+			}
 			treeOutput.greenBio.stemSecondaryWood = 0.0;
 			treeOutput.greenBio.stemSecondaryBark = 0.0;
 			treeOutput.dryBio.stemSecondaryWood = 0.0;
 			treeOutput.dryBio.stemSecondaryBark = 0.0;
 		}
 
-		if (treeOutput.tipCubicFoot > 0.0) {
-			double tipWeight = treeOutput.tipCubicFoot * refSpeciesData.weightFactorNonsaw;
-			treeOutput.greenBio.stemTipWood = tipWeight * ratioWood;
-			treeOutput.greenBio.stemTipBark = tipWeight * (1.0 - ratioWood);
-			treeOutput.dryBio.stemTipWood = treeOutput.greenBio.stemTipWood / mcFactor;
-			treeOutput.dryBio.stemTipBark = treeOutput.greenBio.stemTipBark / mcFactor;
-		}
-		else if(tree.heightToTopBroken>0.0){
+		//if (treeOutput.tipCubicFoot > 0.0) {
+		//	double tipWeight = treeOutput.tipCubicFoot * refSpeciesData.weightFactorNonsaw;
+		//	treeOutput.greenBio.stemTipWood = tipWeight * ratioWood;
+		//	treeOutput.greenBio.stemTipBark = tipWeight * (1.0 - ratioWood);
+		//	treeOutput.dryBio.stemTipWood = treeOutput.greenBio.stemTipWood / mcFactor;
+		//	treeOutput.dryBio.stemTipBark = treeOutput.greenBio.stemTipBark / mcFactor;
+		//}
+		//else 
+			if(tree.heightToTopBroken>0.0){
 			treeOutput.greenBio.stemTipWood = 0.0;
 			treeOutput.greenBio.stemTipBark = 0.0;
 			treeOutput.dryBio.stemTipWood = 0.0;
@@ -200,6 +212,9 @@ TreeOutput VolumeLibrary::CalculateVolume(const VolumeCalculationOptions options
 
 		treeOutput.greenBio.aboveGroundTotal = treeOutput.greenBio.stemBarkTotal + treeOutput.greenBio.stemWoodTotal + treeOutput.greenBio.branches;
 		treeOutput.dryBio.aboveGroundTotal = treeOutput.dryBio.stemBarkTotal + treeOutput.dryBio.stemWoodTotal + treeOutput.dryBio.branches;
+
+		treeOutput.greenBio.stemTopAndLimb = treeOutput.greenBio.stemTipWood + treeOutput.greenBio.stemTipBark + treeOutput.greenBio.branches;
+		treeOutput.dryBio.stemTopAndLimb = treeOutput.dryBio.stemTipWood + treeOutput.dryBio.stemTipBark + treeOutput.dryBio.branches;
 
 		treeOutput.carbonContent = treeOutput.dryBio.aboveGroundTotal * refSpeciesData.carbonFraction;
 	}

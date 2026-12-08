@@ -10,9 +10,9 @@ TEST(VolumeLibraryTest, CalculateVolumeTest)
         // Arrange
         VolumeLibrary& volLib = VolumeLibrary::getInstance();
         VolumeCalculationOptions volOpt;
-        volOpt.region = 2;
+        volOpt.region = 1;
         volOpt.forest = 1;
-        volOpt.fiaCode = 122;
+        volOpt.fiaCode = 202;
         volOpt.primaryProduct = 1;
         volOpt.secondaryProduct = 2;
         //volOpt.volumeCalculationOptions = VolumeCalculationType::FIA;
@@ -21,8 +21,8 @@ TEST(VolumeLibraryTest, CalculateVolumeTest)
         auto volEqDefault = volLib.GetVolumeEquationNumber(volOpt);
 
         TreeMeasurment tree;
-        tree.dbh = 19.7;
-        tree.totalHeight = 76.0;
+        tree.dbh = 19.0;
+        tree.totalHeight = 77.0;
         tree.referenceHeight = 0.0;
         tree.referenceDiameter = 0.0;
         tree.minTopDibNonSawOverride = 0.0;
@@ -30,7 +30,7 @@ TEST(VolumeLibraryTest, CalculateVolumeTest)
         //tree.merchHeightUnit = TreeMeasurment::MerchHeightUnit::LOGS32;
         tree.merchHeightSaw = 0.0;
         tree.merchHeightNonsaw = 0.0;
-        tree.formClass = 80;
+        tree.formClass = 0;
         tree.heightToTopBroken = 0.0;
         tree.topBrokenDiameter = 0.0;
         // ...

@@ -786,7 +786,7 @@ TreeOutput NationalScaleVolumeBiomass::CalculateVolumeBiomass(VolumeCalculationO
         else merchHeightSaw = stump;
 
         // calculate topwood
-        if (merchHeightNonsaw - merchHeightSaw >= merchRules.minLengthTop)
+        if (merchHeightNonsaw - merchHeightSaw >= merchRules.minLengthTop && merchHeightNonsaw > merchRules.minMerchLength + merchRules.stumpHeight + merchRules.trim)
         {
             double Vmrchib = Vtotib * Rmrch - Vstumpib;
             double Vmrchob = Vtotob * Rmrch - Vstumpob;
@@ -901,7 +901,7 @@ TreeOutput NationalScaleVolumeBiomass::CalculateVolumeBiomass(VolumeCalculationO
     else
     {
         out.dryBio.stemPrimaryWood = Wmrchib;
-        out.dryBio.stemSecondaryBark = Wmrchbk;
+        out.dryBio.stemPrimaryBark = Wmrchbk;
         out.dryWeightPrimary = Wmrchib + Wmrchbk;
         out.dryBio.stemTopAndLimb = AGBpredRed - Wstumpib - Wstumpbk - Wmrchib - Wmrchbk;
     }

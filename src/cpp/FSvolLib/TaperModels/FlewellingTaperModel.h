@@ -3,7 +3,6 @@
 #include "TaperModel.h"
 #include "FlewellingShapeCoef.h"
 
-
 class FlewellingTaperModel : public TaperModel
 {
 private:

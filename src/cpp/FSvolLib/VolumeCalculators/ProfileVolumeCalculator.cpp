@@ -1069,7 +1069,7 @@ std::vector<LogOutput> ProfileVolumeCalculator::SegmentLogs(VolumeCalculationOpt
         }
 
         merchLength = merchHeight - actualSawHeight;
-        if (merchLength > merchRules.minLengthTop)
+        if (merchLength > merchRules.minLengthTop && merchHeight > merchRules.minMerchLength + merchRules.stumpHeight + merchRules.trim)
         {
 			// segment logs
 				// get log lengths

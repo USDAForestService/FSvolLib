@@ -66,7 +66,7 @@ MerchRules MerchRulesResolver::GetMerchRules(VolumeCalculationOptions vco)
 	else if (vco.region == 4)
 	{
 		result.segmentationOption = 23;
-		result.useCorrectedFactor = false;
+		//result.useCorrectedFactor = false;
 	}
 	else if (vco.region == 6)
 	{
@@ -74,11 +74,13 @@ MerchRules MerchRulesResolver::GetMerchRules(VolumeCalculationOptions vco)
 		result.minTopDibSaw = 2.0;
 		result.minTopDibNonSaw = 2.0;
 		//result.stumpHeight = 0.0;
-		result.useCorrectedFactor = false;
+		//result.useCorrectedFactor = false;
 	}
 	else if (vco.region == 7)
 	{
 		result.segmentationOption = 23;
+		result.trim = 0.3;
+		result.minLogLength = 4.0;
 		result.useCorrectedFactor = false;
 	}
 	else if (vco.region == 8 || vco.region == 9)

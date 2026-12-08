@@ -82,7 +82,7 @@ int ClarkTaperModel::findSpeciesIndex(int spcd)
     else
     {
         sppGrp = spcd;
-        if (spcd == 123 || spcd == 197) {
+        if (spcd == 123 || spcd == 197 || spcd == 90) {
             sppGrp = 100;
         }
         else if (spcd == 268) {
@@ -1334,11 +1334,11 @@ StemVolume ClarkTaperModel::GetStemCubicVol(TreeMeasurment tree, MerchRules merc
             }
             else result.primaryVol = ClarkCubicFootVol(lowHt, upHt);
         }
-
+        double sawHt = upHt;
         upHt = (tree.merchHeightNonsaw > 0.0 ? tree.merchHeightNonsaw : ClarkHt(merchRules.minTopDibNonSaw, useDob));
         if (tree.heightToTopBroken > 0.0 && tree.heightToTopBroken < upHt) upHt = tree.heightToTopBroken;
         double vol4 = 0.0;
-        if (upHt > merchRules.minMerchLength + merchRules.stumpHeight + merchRules.trim) {
+        if (upHt > merchRules.minMerchLength + merchRules.stumpHeight + merchRules.trim && upHt - sawHt > merchRules.minLengthTop) {
 
             if (eqHeightType_ != 4 && eqHeightType_ != 7 && eqHeightType_ != 9) {
                 vol4 = ClarkCubicFootVol(lowHt, upHt);

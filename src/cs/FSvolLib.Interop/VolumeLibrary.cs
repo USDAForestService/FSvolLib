@@ -7,9 +7,9 @@ namespace FSvolLib.Interop;
 
 public static class VolumeLibrary
 {
-    private static readonly Lazy<IVolumeLibraryInstance> _lazyInstance = new Lazy<IVolumeLibraryInstance>(() => new CachingVolumeLibraryInstance());
+    private static readonly Lazy<VolumeLibraryInstance> _lazyInstance = new Lazy<VolumeLibraryInstance>(() => new CachingVolumeLibraryInstance());
 
-    public static IVolumeLibraryInstance Instance => _lazyInstance.Value;
+    public static VolumeLibraryInstance Instance => _lazyInstance.Value;
 
     public static string GetVersion() => Instance.GetVersion();
 

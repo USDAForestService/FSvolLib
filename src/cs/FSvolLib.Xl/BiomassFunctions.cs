@@ -55,7 +55,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Total Above Ground Biomass")]
     public static double Bio_AboveGroundTotal(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0, 
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -71,6 +72,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.AboveGroundTotal, greenOrDry);
@@ -79,7 +90,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Branches Biomass")]
     public static double Bio_Branches(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -95,6 +107,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.Branches, greenOrDry);
@@ -103,7 +125,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Foliage Biomass")]
     public static double Bio_Foliage(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -119,6 +142,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.Foliage, greenOrDry);
@@ -127,7 +160,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stem Wood Total Biomass")]
     public static double Bio_StemWoodTotal(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -143,6 +177,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.StemWoodTotal, greenOrDry);
@@ -151,7 +195,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stem Bark Total Biomass")]
     public static double Bio_StemBarkTotal(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -167,6 +212,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.StemBarkTotal, greenOrDry);
@@ -175,7 +230,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stump Wood Biomass")]
     public static double Bio_StumpWood(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -191,6 +247,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.StumpWood, greenOrDry);
@@ -199,7 +265,8 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stump Bark Biomass")]
     public static double Bio_StumpBark(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
         //if (ExcelDnaUtil.IsInFunctionWizard())
         //{
@@ -215,6 +282,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if(product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }   
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
         return TreeFunctions.ExecuteAndExtractBiomass(options, measurement, b => b.StumpBark, greenOrDry);
@@ -294,10 +371,6 @@ public static class BiomassFunctions
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
         double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int district = 1, string volumeEquationOverride = "")
     {
-        //if (ExcelDnaUtil.IsInFunctionWizard())
-        //{
-        //    return 0.0;
-        //}
         int product = 1;
         var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
         measurement.IsLive = liveOrDead.StartsWith("L", StringComparison.OrdinalIgnoreCase);
@@ -324,10 +397,6 @@ public static class BiomassFunctions
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
         double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int district = 1, string volumeEquationOverride = "")
     {
-        //if (ExcelDnaUtil.IsInFunctionWizard())
-        //{
-        //    return 0.0;
-        //}
         int product = 1;
         var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
         measurement.IsLive = liveOrDead.StartsWith("L", StringComparison.OrdinalIgnoreCase);
@@ -351,12 +420,9 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stem Tip Wood Biomass")]
     public static double Bio_StemTipWood(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter = 0.0, 
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
-        //if (ExcelDnaUtil.IsInFunctionWizard())
-        //{
-        //    return 0.0;
-        //}
         var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
         measurement.IsLive = liveOrDead.StartsWith("L", StringComparison.OrdinalIgnoreCase);
         measurement.FormClass = formClass;
@@ -367,6 +433,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
         if(topDiameter > 0.0) measurement.MinTopDibNonSawOverride = topDiameter;
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
@@ -376,12 +452,9 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stem Tip Bark Biomass")]
     public static double Bio_StemTipBark(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter = 0.0,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
-        //if (ExcelDnaUtil.IsInFunctionWizard())
-        //{
-        //    return 0.0;
-        //}
         var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
         measurement.IsLive = liveOrDead.StartsWith("L", StringComparison.OrdinalIgnoreCase);
         measurement.FormClass = formClass;
@@ -392,6 +465,16 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
         if (topDiameter > 0.0) measurement.MinTopDibNonSawOverride = topDiameter;
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
@@ -401,12 +484,9 @@ public static class BiomassFunctions
     [ExcelFunction(Description = "Calculate Tree Stem Top And Limb Biomass")]
     public static double Bio_StemTopAndLimb(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, double topDiameter = 0.0,
         string greenOrDry = "G", string liveOrDead = "L", int formClass = 0, double drc = 0.0, int numberOfStems = 1, double cull = 0.0, int decaycd = 0,
-        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "")
+        double heightToTopBroken = 0.0, double diameterAtTopBroken = 0.0, double crownRatio = 0.0, int product = 1, int district = 1, string volumeEquationOverride = "",
+        double merchHeight = 0.0, double merchTopDiameter = 0.0)
     {
-        //if (ExcelDnaUtil.IsInFunctionWizard())
-        //{
-        //    return 0.0;
-        //}
         var measurement = new TreeMeasurment { TotalHeight = totalHeight, Dbh = dbh };
         measurement.IsLive = liveOrDead.StartsWith("L", StringComparison.OrdinalIgnoreCase);
         measurement.FormClass = formClass;
@@ -417,6 +497,17 @@ public static class BiomassFunctions
         measurement.HeightToTopBroken = heightToTopBroken;
         measurement.TopBrokenDiameter = diameterAtTopBroken;
         measurement.CrownRatio = crownRatio;
+        
+        if (product == 1)
+        {
+            measurement.MinTopDibSawOverride = merchTopDiameter;
+            measurement.MerchHeightSaw = merchHeight;
+        }
+        else
+        {
+            measurement.MinTopDibNonSawOverride = merchTopDiameter;
+            measurement.MerchHeightNonsaw = merchHeight;
+        }
         if (topDiameter > 0.0) measurement.MinTopDibNonSawOverride = topDiameter;
 
         var options = TreeFunctions.CreateOptions(region, forest, district, fiaSpeciesCode, product, volumeEquationOverride);
