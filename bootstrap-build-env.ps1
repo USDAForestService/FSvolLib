@@ -1,6 +1,6 @@
 param(
     [string]$EmsdkEnvPath = 'C:\Repos\clones\emsdk\emsdk_env.ps1',
-    [string]$AndroidNdkPath = 'C:\Program Files (x86)\Android\AndroidNDK\android-ndk-r27c',
+    [string]$AndroidNdkPath = "$env:LOCALAPPDATA\Android\Sdk\ndk\30.0.16248370",
     [switch]$UseEmsdk,
     [switch]$Quiet
 )

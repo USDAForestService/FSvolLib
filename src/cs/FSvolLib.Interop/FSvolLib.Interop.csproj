@@ -1,42 +1,58 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFrameworks>net4.8;net9.0</TargetFrameworks>
+		<!-- SDK 11+ dropped the net9.0-android workload; VS 2022 (SDK 9) can't build net10.0. -->
+		<AndroidTargetFramework>net9.0-android</AndroidTargetFramework>
+		<AndroidTargetFramework Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '10.0'))">net10.0-android</AndroidTargetFramework>
+		<TargetFrameworks>net4.8;net9.0;$(AndroidTargetFramework)</TargetFrameworks>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-		<Platforms>x64</Platforms>
 		<LangVersion>10</LangVersion>
 
+		<Version>26.12.1.0</Version>
 	</PropertyGroup>
 
-	<PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<!--<GeneratePackageOnBuild>true</GeneratePackageOnBuild>-->
+	</PropertyGroup>
+	
+	<PropertyGroup Label="Native Dll Properties">
 		<NativeInteropDir Condition="'$(NativeInteropDir)' == '' and Exists('..\..\cpp\FSvolLib\out\build\win-dev\cpp\FSvolLib\FSvolLib.interop\Debug\FSvolLibInterop.dll')">..\..\cpp\FSvolLib\out\build\win-dev\cpp\FSvolLib\FSvolLib.interop\Debug</NativeInteropDir>
 		<NativeInteropDir Condition="'$(NativeInteropDir)' == '' and Exists('..\..\cpp\FSvolLib\out\build\win-debug-x64\FSvolLib.interop\Debug\FSvolLibInterop.dll')">..\..\cpp\FSvolLib\out\build\win-debug-x64\FSvolLib.interop\Debug</NativeInteropDir>
 		<NativeInteropDir Condition="'$(NativeInteropDir)' == ''">..\..\cpp\FSvolLib\out\build\win-dev\FSvolLib\FSvolLib.interop\Debug</NativeInteropDir>
+
+		<WindowsNativeDllName>FSvolLibInterop.dll</WindowsNativeDllName>
+		<WindowsNativeDllPath Condition="'$(WindowsNativeDllPath)' == ''">$(NativeInteropDir)\$(WindowsNativeDllName)</WindowsNativeDllPath>
+
+		<AndroidNativeDllName>libFSvolLibInterop.so</AndroidNativeDllName>
+		<AndroidArm64NativeDllPath Condition="'$(AndroidArm64NativeDllPath)' == ''">..\..\out\build\android-arm64\cpp\FSvolLib\FSvolLib.interop\$(AndroidNativeDllName)</AndroidArm64NativeDllPath>
+		<AndroidX64NativeDllPath Condition="'$(AndroidX64NativeDllPath)' == ''">..\..\out\build\android-x64\cpp\FSvolLib\FSvolLib.interop\$(AndroidNativeDllName)</AndroidX64NativeDllPath>
 	</PropertyGroup>
 
-	
 	<PropertyGroup>
-		<WindowsInteropFileName>FSvolLibInterop.dll</WindowsInteropFileName>
-		<AndroidInteropFileName>libFSvolLibInterop.so</AndroidInteropFileName>
+		<UseWindowsNativeAsset Condition="'$(UseWindowsNativeAsset)' == ''">false</UseWindowsNativeAsset>
+
+		<!-- Windows-targeted x64 builds, either by RID or by the local x64 host default. -->
+		<UseWindowsNativeAsset Condition="'$(TargetPlatformIdentifier)' == 'windows' AND (('$(RuntimeIdentifier)' == '' AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64') OR '$(RuntimeIdentifier)' == 'win-x64' OR '$(RuntimeIdentifier)' == 'win10-x64')">true</UseWindowsNativeAsset>
+
+		<!-- Platform-neutral .NET Framework 4.x/net9.0 builds use the DLL on a Windows x64 host. -->
+		<UseWindowsNativeAsset Condition="($(TargetFramework.StartsWith('net4')) OR '$(TargetFramework)' == 'net9.0') AND '$(RuntimeIdentifier)' == '' AND $([MSBuild]::IsOSPlatform('Windows')) AND '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64'">true</UseWindowsNativeAsset>
 	</PropertyGroup>
 
 	<ItemGroup Label="Global Usings">
-		<Using Include="System"/>
-		<Using Include="System.Text"/>
-		
+		<Using Include="System" />
+		<Using Include="System.Text" />
+
 	</ItemGroup>
 
-	<ItemGroup>
-		<Content Include="$(NativeInteropDir)\$(WindowsInteropFileName)" Link="$(WindowsInteropFileName)" CopyToOutputDirectory="PreserveNewest" />
-		<Content Include="$(NativeInteropDir)\$(AndroidInteropFileName)" Link="runtimes\android-arm64\native\$(AndroidInteropFileName)" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(NativeInteropDir)\$(AndroidInteropFileName)')" />
+	<ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+		<AndroidNativeLibrary Include="$(AndroidArm64NativeDllPath)" Abi="arm64-v8a" />
+		<AndroidNativeLibrary Include="$(AndroidX64NativeDllPath)" Abi="x86_64" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <PackageReference Include="AutoInterface" Version="2.4.2">
-	    <PrivateAssets>all</PrivateAssets>
-	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-	  </PackageReference>
+	<ItemGroup Condition="'$(UseWindowsNativeAsset)' == 'true'">
+		<!-- maybe switch from content tag to none of we decide to package a nuget -->
+		<Content Include="$(WindowsNativeDllPath)" Link="$(WindowsNativeDllName)" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 </Project>
