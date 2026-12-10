@@ -43,6 +43,40 @@ public class VolumeLibrary_Test
         Assert.True(result.TreeOutput.TotalCubicFoot >= 0.0 || result.TreeOutput.TotalCubicFoot == 0.0);
     }
 
+    [Fact]
+    public void GetHeightAtDiameter_Should_Return_Valid_Height()
+    {
+        var tree = new TreeMeasurment
+        {
+            Dbh = 12.0,
+            TotalHeight = 65.0
+        };
+
+        double height = VolumeLibrary.GetHeightAtDiameter(
+            "NVB0000015",
+            tree,
+            6.0);
+
+        Assert.True(height >= 0);
+        Assert.True(height <= tree.TotalHeight);
+    }
+
+    [Fact]
+    public void GetDiameterAtHeight_Should_Return_Valid_Diameter()
+    {
+        var tree = new TreeMeasurment
+        {
+            Dbh = 12.0,
+            TotalHeight = 65.0
+        };
+
+        double diameter = VolumeLibrary.GetDiameterAtHeight(
+            "400MATW202",
+            tree,
+            20.0);
+
+        Assert.True(diameter > 0);
+    }
     //[Fact]
     //public void CalculateVolume_With_ErrorMessage()
     //{

@@ -9,48 +9,6 @@ namespace FSvolLib.Xl;
 
 public static class BiomassFunctions
 {
-    //[ExcelFunction(Description = "Calculate Tree Total Above Ground Biomass")]
-    //public static double TotalAboveGroundBiomass(
-    //    int region,
-    //    int forest,
-    //    int district,
-    //    int fiaCode,
-    //    int product,
-    //    double dbh,
-    //    double totalHeight,
-    //    string greenOrDry)
-    //{
-    //    var measurement = new TreeMeasurment
-    //    {
-    //        TotalHeight = totalHeight,
-    //        Dbh = dbh
-    //    };
-
-    //    var options = new VolumeCalculationOptions
-    //    {
-    //        FiaCode = fiaCode,
-    //        Region = region,
-    //        Forest = forest,
-    //        District = district,
-    //        PrimaryProduct = product
-    //    };
-
-    //    FsvolResult result = VolumeLibrary.CalculateVolume(options, measurement);
-
-    //    if (result.Success && result.TreeOutput != null)
-    //    {
-    //        // Evaluate string input: fallback to GreenBio if not explicitly "Dry"
-    //        if (!string.IsNullOrEmpty(greenOrDry) &&
-    //            greenOrDry.StartsWith("D", StringComparison.OrdinalIgnoreCase))
-    //        {
-    //            return result.TreeOutput.DryBio.AboveGroundTotal;
-    //        }
-
-    //        return result.TreeOutput.GreenBio.AboveGroundTotal;
-    //    }
-
-    //    return 0.0;
-    //}
 
     [ExcelFunction(Description = "Calculate Tree Total Above Ground Biomass")]
     public static double Bio_AboveGroundTotal(int region, int forest, int fiaSpeciesCode, double dbh, double totalHeight, 

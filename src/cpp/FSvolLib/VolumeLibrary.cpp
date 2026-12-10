@@ -273,6 +273,7 @@ double VolumeLibrary::GetHeightAtDiameter(const std::string& volumeEquationNumbe
 {
 	VolumeCalculationOptions vco;
 	vco.volumeEquationNumberOverride = volumeEquationNumber;
+	vco.fiaCode = std::stoi(volumeEquationNumber.substr(7, 3));
 	auto& volumeCalculator = volumeCalculatorFactory_.MakeVolumeCalculator(vco);
 
 	return volumeCalculator.GetHeightAtDiameter(vco, tree, diameter);
@@ -282,6 +283,7 @@ double VolumeLibrary::GetDiameterAtHeight(const std::string& volumeEquationNumbe
 {
 	VolumeCalculationOptions vco;
 	vco.volumeEquationNumberOverride = volumeEquationNumber;
+	vco.fiaCode = std::stoi(volumeEquationNumber.substr(7, 3));	
 	auto& volumeCalculator = volumeCalculatorFactory_.MakeVolumeCalculator(vco);
 
 	return volumeCalculator.GetDiameterAtHeight(vco, tree, height);

@@ -149,6 +149,12 @@ public:
             volOB_eqCoeffs = EqCoeffs{ 1, 0.003573, 0.0, 0.0, 1.89865505, 0.0, 0.0, 0.0, 0.95409984, 0.0 };
             ratioOB_eqCoeffs = EqCoeffs{ 6,2.187093,0.0,0.0,0.9399898,0.0,0.0,0.0,0.0,0.0 };
         }
+        else
+        {
+				    volEqStr = volEquationNumber;
+            spcd = std::stoi(volEquationNumber.substr(7, 3));
+            setNSVBcoeffs();
+        }
     }
 
     static bool isValidNVBeq(std::string_view s);

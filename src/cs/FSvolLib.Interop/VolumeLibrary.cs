@@ -17,7 +17,7 @@ public static class VolumeLibrary
         => Instance.GetVolumeEquationNumber(options);
 
     public static double GetHeightAtDiameter(string volEqNumber, TreeMeasurment tree, double diameter)
-        => Instance.GetDiameterAtHeight(volEqNumber, tree, diameter);
+        => Instance.GetHeightAtDiameter(volEqNumber, tree, diameter);
 
     public static double GetDiameterAtHeight(string volEqNumber, TreeMeasurment tree, double height)
         => Instance.GetDiameterAtHeight(volEqNumber, tree, height);
